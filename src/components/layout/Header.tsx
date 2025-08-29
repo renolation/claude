@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, Bell, Search, User, Settings, LogOut, Plus } from 'lucide-react';
-import { Button } from '../ui/Button';
-import { Input } from '../ui/Input';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 import { Dropdown, DropdownItem } from '../ui/Dropdown';
 import { Badge } from '../ui/Badge';
 import { cn } from '../../utils/cn';

@@ -2,7 +2,7 @@ import React, { Fragment, ReactNode } from 'react';
 import { Menu, Transition } from '@headlessui/react';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '../../utils/cn';
-import { Button, ButtonProps } from './Button';
+import { Button, ButtonProps } from './button';
 
 export interface DropdownItem {
   label: string | ReactNode;

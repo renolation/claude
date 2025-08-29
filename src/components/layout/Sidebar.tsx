@@ -13,7 +13,7 @@ import {
   ChevronRight,
   X,
 } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { Button } from '../ui/button';
 import { Badge } from '../ui/Badge';
 import { cn } from '../../utils/cn';
 

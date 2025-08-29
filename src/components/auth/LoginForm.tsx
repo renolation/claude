@@ -1,9 +1,13 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2, Mail, Lock } from 'lucide-react';
 import { LoginFormData } from '../../types/auth';
 import { useLogin } from '../../hooks/auth/useLogin';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Checkbox } from '../ui/checkbox';
 
 interface LoginFormProps {
   onSuccess?: () => void;
@@ -33,44 +37,48 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectTo }) =
   const loading = isLoading || isSubmitting;
 
   return (
-    <div className="w-full max-w-md mx-auto">
+    <div className="w-full">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-sm font-medium">
             Email Address
-          </label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            className={`w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 ${
-              errors.email ? 'border-red-500' : ''
-            }`}
-            placeholder="Enter your email"
-            {...register('email', {
-              required: 'Email is required',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Please enter a valid email address',
-              },
-            })}
-          />
+          </Label>
+          <div className="relative">
+            <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              className={`pl-10 transition-colors ${
+                errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
+              }`}
+              placeholder="Enter your email"
+              {...register('email', {
+                required: 'Email is required',
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: 'Please enter a valid email address',
+                },
+              })}
+            />
+          </div>
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+            <p className="text-sm font-medium text-destructive">{errors.email.message}</p>
           )}
         </div>
 
-        <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+        <div className="space-y-2">
+          <Label htmlFor="password" className="text-sm font-medium">
             Password
-          </label>
+          </Label>
           <div className="relative">
-            <input
+            <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
               id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
-              className={`w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10 ${
-                errors.password ? 'border-red-500' : ''
+              className={`pl-10 pr-10 transition-colors ${
+                errors.password ? 'border-destructive focus-visible:ring-destructive' : ''
               }`}
               placeholder="Enter your password"
               {...register('password', {
@@ -83,48 +91,45 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectTo }) =
             />
             <button
               type="button"
-              className="absolute inset-y-0 right-0 pr-3 flex items-center"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setShowPassword(!showPassword)}
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4 text-gray-400" />
+                <EyeOff className="h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4 text-gray-400" />
+                <Eye className="h-4 w-4" />
               )}
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+            <p className="text-sm font-medium text-destructive">{errors.password.message}</p>
           )}
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <input
-              id="remember-me"
-              name="remember-me"
-              type="checkbox"
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-            />
-            <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
+          <div className="flex items-center space-x-2">
+            <Checkbox id="remember-me" />
+            <Label 
+              htmlFor="remember-me" 
+              className="text-sm font-normal cursor-pointer"
+            >
               Remember me
-            </label>
+            </Label>
           </div>
 
-          <div className="text-sm">
-            <Link
-              to="/forgot-password"
-              className="font-medium text-blue-600 hover:text-blue-500"
-            >
-              Forgot password?
-            </Link>
-          </div>
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-primary hover:underline transition-colors"
+          >
+            Forgot password?
+          </Link>
         </div>
 
-        <button
+        <Button
           type="submit"
           disabled={loading}
-          className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium transition-all duration-200 shadow-lg hover:shadow-xl"
+          size="lg"
         >
           {loading ? (
             <>
@@ -134,14 +139,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectTo }) =
           ) : (
             'Sign in'
           )}
-        </button>
+        </Button>
 
-        <div className="text-center">
-          <p className="text-sm text-gray-600">
+        <div className="text-center pt-2">
+          <p className="text-sm text-muted-foreground">
             Don't have an account?{' '}
             <Link
               to="/signup"
-              className="font-medium text-blue-600 hover:text-blue-500"
+              className="font-medium text-primary hover:underline transition-colors"
             >
               Sign up
             </Link>
